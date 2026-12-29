@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnetStyle — Liên hệ</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a id="brand-name" class="brand-logo" href="index.html">SnetStyle</a>
+      <ul id="header-nav" class="nav-menu"></ul>
+      <div class="header-actions">
+        <input class="header-search" type="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm">
+        <a href="lien-he.html">Tài khoản</a>
+        <a href="san-pham-gio-hang.html">Giỏ (<span data-cart-count>0</span>)</a>
+        <button id="menu-toggle" class="menu-toggle" type="button">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- Cột trái: Thông tin & bản đồ minh họa -->
+        <div>
+          <h1 class="heading-serif" style="font-size:2.1rem;">Liên hệ SnetStyle</h1>
+          <p style="color:var(--text-muted);">SnetStyle, thời trang và mỹ phẩm.</p>
+
+          <ul class="footer-list" style="margin:18px 0 24px;">
+            <li style="color:var(--text-main);"><strong>Cửa hàng:</strong> <span id="contact-address">25 Đường Mẫu, phường Trung Tâm, Hà Nội</span></li>
+            <li style="color:var(--text-main);"><strong>Điện thoại:</strong> <span id="contact-phone">0900 000 000</span></li>
+            <li style="color:var(--text-main);"><strong>Email:</strong> <span id="contact-email">hotro@snetstyle.example</span></li>
+            <li style="color:var(--text-main);"><strong>Giờ mở cửa:</strong> <span id="contact-hours">9:00 đến 21:00 hằng ngày</span></li>
+          </ul>
+
+          <div style="background:var(--bg-sand);border:1px solid var(--border-color);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+            <span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--accent-rose);margin-bottom:10px;"></span>
+            <strong>SnetStyle (bản đồ minh họa)</strong>
+          </div>
+        </div>
+
+        <!-- Cột phải: Form gửi yêu cầu hỗ trợ -->
+        <div style="background:var(--bg-surface);border:1px solid var(--border-color);padding:28px;">
+          <h2 class="heading-serif" style="font-size:1.65rem;">Gửi yêu cầu hỗ trợ</h2>
+
+          <form id="contact-form" novalidate>
+            <div class="field-group">
+              <input id="contact-name" class="form-control" type="text" placeholder="Họ và tên">
+            </div>
+            <div class="field-group">
+              <input id="contact-email-input" class="form-control" type="email" placeholder="Email">
+            </div>
+            <div class="field-group">
+              <input id="contact-phone-input" class="form-control" type="tel" placeholder="Số điện thoại">
+            </div>
+            <div class="field-group">
+              <select id="contact-topic" class="form-control"></select>
+            </div>
+            <div class="field-group">
+              <textarea id="contact-message" class="form-control" rows="5" placeholder="Bạn cần SnetStyle hỗ trợ gì?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;">Gửi yêu cầu</button>
+          </form>
+
+          <p id="contact-feedback" style="margin:12px 0 0;font-size:0.9rem;color:var(--accent-rose);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Câu hỏi thường gặp -->
+    <section class="section section-cream">
+      <div class="container">
+        <h2 class="heading-serif">Câu hỏi thường gặp</h2>
+        <div class="grid-3" style="margin-top:20px;">
+          <div style="background:var(--bg-surface);padding:20px;border:1px solid var(--border-color);">
+            <strong>Bao lâu nhận được hàng?</strong>
+            <p style="color:var(--text-muted);margin:6px 0 0;font-size:0.9rem;">Dự kiến 1 đến 4 ngày tùy khu vực.</p>
+          </div>
+          <div style="background:var(--bg-surface);padding:20px;border:1px solid var(--border-color);">
+            <strong>Có được đổi size không?</strong>
+            <p style="color:var(--text-muted);margin:6px 0 0;font-size:0.9rem;">Được, trong 7 ngày khi còn nguyên tem.</p>
+          </div>
+          <div style="background:var(--bg-surface);padding:20px;border:1px solid var(--border-color);">
+            <strong>Thanh toán thế nào?</strong>
+            <p style="color:var(--text-muted);margin:6px 0 0;font-size:0.9rem;">Bản thiết kế này chỉ thanh toán mô phỏng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footer-content" class="container"></div>
+  </footer>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function setFieldError(input, message) {
+      const group = input.closest(".field-group");
+      if (!group) return;
+      let errEl = group.querySelector(".field-error");
+
+      if (message) {
+        input.classList.add("is-invalid");
+        if (!errEl) {
+          errEl = document.createElement("span");
+          errEl.className = "field-error";
+          group.appendChild(errEl);
+        }
+        errEl.textContent = message;
+      } else {
+        input.classList.remove("is-invalid");
+        if (errEl) errEl.remove();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof SNETSTYLE_CONFIG !== "undefined") {
+        const { contact } = SNETSTYLE_CONFIG;
+        document.getElementById("contact-address").textContent = contact.address;
+        document.getElementById("contact-phone").textContent = contact.phone;
+        document.getElementById("contact-email").textContent = contact.email;
+        document.getElementById("contact-hours").textContent = contact.hours;
+
+        const topicSelect = document.getElementById("contact-topic");
+        topicSelect.innerHTML = contact.supportTopics
+          .map((topic) => `<option value="${topic}">${topic}</option>`)
+          .join("");
+      }
+
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("contact-name");
+      const emailInput = document.getElementById("contact-email-input");
+      const msgInput = document.getElementById("contact-message");
+
+      [nameInput, emailInput, msgInput].forEach((el) => {
+        el.addEventListener("input", () => setFieldError(el, ""));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        if (!nameInput.value.trim()) {
+          setFieldError(nameInput, "Vui lòng nhập họ và tên.");
+          valid = false;
+        } else {
+          setFieldError(nameInput, "");
+        }
+
+        const emailVal = emailInput.value.trim();
+        if (!emailVal) {
+          setFieldError(emailInput, "Vui lòng nhập email.");
+          valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setFieldError(emailInput, "Email chưa đúng định dạng.");
+          valid = false;
+        } else {
+          setFieldError(emailInput, "");
+        }
+
+        if (!msgInput.value.trim()) {
+          setFieldError(msgInput, "Vui lòng nhập nội dung cần hỗ trợ.");
+          valid = false;
+        } else {
+          setFieldError(msgInput, "");
+        }
+
+        if (!valid) {
+          document.getElementById("contact-feedback").textContent = "";
+          return;
+        }
+
+        const topic = document.getElementById("contact-topic").value;
+        document.getElementById("contact-feedback").textContent =
+          `Đã ghi nhận yêu cầu "${topic}" từ ${nameInput.value.trim()} (bản giao diện tĩnh).`;
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

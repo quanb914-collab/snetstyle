@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnetStyle — Cửa hàng</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a id="brand-name" class="brand-logo" href="index.html">SnetStyle</a>
+      <ul id="header-nav" class="nav-menu"></ul>
+      <div class="header-actions">
+        <input id="header-search-input" class="header-search" type="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm">
+        <a href="lien-he.html">Tài khoản</a>
+        <a href="san-pham-gio-hang.html">Giỏ (<span data-cart-count>0</span>)</a>
+        <button id="menu-toggle" class="menu-toggle" type="button">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="heading-serif" style="font-size:2rem;margin-bottom:20px;">Cửa hàng</h1>
+
+      <div class="shop-layout">
+        <!-- Sidebar bộ lọc -->
+        <aside class="filter-box">
+          <input id="filter-name" class="form-control" type="search" placeholder="Tìm sản phẩm...">
+
+          <div style="margin-bottom:16px;">
+            <strong style="display:block;margin-bottom:8px;font-size:0.9rem;">Danh mục</strong>
+            <label style="display:block;margin-bottom:6px;font-size:0.88rem;">
+              <input type="checkbox" class="filter-cat" value="thoi-trang-nu"> Thời trang nữ
+            </label>
+            <label style="display:block;margin-bottom:6px;font-size:0.88rem;">
+              <input type="checkbox" class="filter-cat" value="thoi-trang-nam"> Thời trang nam
+            </label>
+            <label style="display:block;margin-bottom:6px;font-size:0.88rem;">
+              <input type="checkbox" class="filter-cat" value="phu-kien"> Phụ kiện
+            </label>
+            <label style="display:block;margin-bottom:6px;font-size:0.88rem;">
+              <input type="checkbox" class="filter-cat" value="cham-soc-da"> Chăm sóc da
+            </label>
+            <label style="display:block;font-size:0.88rem;">
+              <input type="checkbox" class="filter-cat" value="trang-diem"> Trang điểm
+            </label>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label for="filter-price" style="display:block;margin-bottom:6px;font-size:0.9rem;">
+              Giá đến <strong id="filter-price-label">2.000.000₫</strong>
+            </label>
+            <input id="filter-price" type="range" min="200000" max="2000000" step="50000" value="2000000" style="width:100%;">
+          </div>
+
+          <div>
+            <strong style="display:block;margin-bottom:8px;font-size:0.9rem;">Màu sắc</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="variant-chip filter-color" data-color="Đen" style="padding:8px 10px;background:#1f1f1f;color:#fff;border-color:#1f1f1f;">Đen</button>
+              <button type="button" class="variant-chip filter-color" data-color="Be" style="padding:8px 10px;background:#d8c7b8;border-color:#d8c7b8;">Be</button>
+              <button type="button" class="variant-chip filter-color" data-color="Hồng nude" style="padding:8px 10px;background:#c88d86;color:#fff;border-color:#c88d86;">Hồng</button>
+              <button type="button" class="variant-chip filter-color" data-color="Nâu" style="padding:8px 10px;background:#7b5848;color:#fff;border-color:#7b5848;">Nâu</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Lưới sản phẩm -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <span id="product-count" style="color:var(--text-muted);font-size:0.92rem;">0 sản phẩm</span>
+            <select id="sort-products" class="form-control" style="width:auto;margin-bottom:0;">
+              <option value="new">Sản phẩm mới</option>
+              <option value="price-asc">Giá: thấp đến cao</option>
+              <option value="price-desc">Giá: cao đến thấp</option>
+            </select>
+          </div>
+
+          <div id="product-grid" class="grid-3"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footer-content" class="container"></div>
+  </footer>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Đầm lụa Mộc Lan", cat: "thoi-trang-nu", price: 990000, oldPrice: 1290000, color: "Hồng nude", variant: "M · Hồng nude", img: "assets/img/dam-lua-moc-lan-1.jpg", order: 1 },
+      { id: 2, name: "Serum cấp ẩm Sen Trắng", cat: "cham-soc-da", price: 450000, oldPrice: 520000, color: "Be", variant: "30ml", img: "assets/img/serum-sen-trang-1.jpg", order: 2 },
+      { id: 3, name: "Áo polo Cát Biển", cat: "thoi-trang-nam", price: 390000, oldPrice: 460000, color: "Be", variant: "L · Be", img: "assets/img/ao-polo-cat-bien.jpg", order: 3 },
+      { id: 4, name: "Son lì Đất Nung", cat: "trang-diem", price: 289000, oldPrice: 350000, color: "Nâu", variant: "Đất Nung", img: "assets/img/son-li-dat-nung.jpg", order: 4 },
+      { id: 5, name: "Giày cao gót Lụa Đen", cat: "phu-kien", price: 850000, oldPrice: 990000, color: "Đen", variant: "37 · Đen", img: "assets/img/giay-lua-den.jpg", order: 5 },
+      { id: 6, name: "Túi da Phố Cổ", cat: "phu-kien", price: 1350000, oldPrice: 1590000, color: "Nâu", variant: "Nâu", img: "assets/img/cat-accessories.jpg", order: 6 },
+      { id: 7, name: "Đầm dự tiệc Đêm Nhung", cat: "thoi-trang-nu", price: 1590000, oldPrice: 1950000, color: "Đen", variant: "M · Đen", img: "assets/img/dam-nhung-dem.jpg", order: 7 },
+      { id: 8, name: "Sơ mi linen Sớm Mai", cat: "thoi-trang-nam", price: 590000, oldPrice: 690000, color: "Be", variant: "M · Be", img: "assets/img/so-mi-linen.jpg", order: 8 },
+      { id: 9, name: "Đầm suông Hạt Dẻ", cat: "thoi-trang-nu", price: 720000, oldPrice: 850000, color: "Nâu", variant: "S · Nâu", img: "assets/img/dam-hat-de.jpg", order: 9 },
+      { id: 10, name: "Kem dưỡng Gạo Non", cat: "cham-soc-da", price: 420000, oldPrice: 490000, color: "Be", variant: "50g", img: "assets/img/kem-gao-non.jpg", order: 10 },
+      { id: 11, name: "Phấn nền Mịn Sương", cat: "trang-diem", price: 499000, oldPrice: 560000, color: "Hồng nude", variant: "02 · Tự nhiên", img: "assets/img/phan-nen-suong.jpg", order: 11 }
+    ];
+
+    let selectedColor = "";
+
+    function renderShop() {
+      const nameQuery = (document.getElementById("filter-name").value || "").trim().toLowerCase();
+      const maxPrice = Number(document.getElementById("filter-price").value);
+      const checkedCats = Array.from(document.querySelectorAll(".filter-cat:checked")).map((cb) => cb.value);
+      const sortBy = document.getElementById("sort-products").value;
+
+      document.getElementById("filter-price-label").textContent = formatVnd(maxPrice);
+
+      let list = PRODUCTS.filter((p) => {
+        if (nameQuery && !p.name.toLowerCase().includes(nameQuery)) return false;
+        if (p.price > maxPrice) return false;
+        if (checkedCats.length && !checkedCats.includes(p.cat)) return false;
+        if (selectedColor && p.color !== selectedColor) return false;
+        return true;
+      });
+
+      if (sortBy === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => a.order - b.order);
+
+      document.getElementById("product-count").textContent = `${list.length} sản phẩm`;
+
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = list.map((p) => `
+        <article>
+          <a href="san-pham-gio-hang.html?id=${p.id}">
+            <div class="card-media"><img src="${p.img}" alt="${p.name}"></div>
+            <h2 style="margin:10px 0 4px;font-size:0.95rem;">${p.name}</h2>
+          </a>
+          <p style="margin:0 0 10px;">
+            <span class="price-current">${formatVnd(p.price)}</span>
+            <span class="price-old">${formatVnd(p.oldPrice)}</span>
+          </p>
+          <button type="button" class="btn btn-dark" style="width:100%;" onclick="handleAddShopItem(${p.id})">Thêm vào giỏ</button>
+        </article>
+      `).join("");
+    }
+
+    function handleAddShopItem(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      addToCart({ id: p.id, name: p.name, price: p.price, variant: p.variant, img: p.img, qty: 1 });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const initCat = params.get("cat");
+      if (initCat) {
+        const cb = document.querySelector(`.filter-cat[value="${initCat}"]`);
+        if (cb) cb.checked = true;
+      }
+
+      document.getElementById("filter-name").addEventListener("input", renderShop);
+      document.getElementById("filter-price").addEventListener("input", renderShop);
+      document.getElementById("sort-products").addEventListener("change", renderShop);
+      document.querySelectorAll(".filter-cat").forEach((cb) => cb.addEventListener("change", renderShop));
+
+      document.getElementById("header-search-input").addEventListener("input", (e) => {
+        document.getElementById("filter-name").value = e.target.value;
+        renderShop();
+      });
+
+      document.querySelectorAll(".filter-color").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const color = btn.dataset.color;
+          selectedColor = selectedColor === color ? "" : color;
+          document.querySelectorAll(".filter-color").forEach((b) => b.classList.toggle("active", b.dataset.color === selectedColor));
+          renderShop();
+        });
+      });
+
+      renderShop();
+    });
+  </script>
+</body>
+</html>
